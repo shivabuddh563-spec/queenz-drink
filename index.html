@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUEENZ — Own Your Crown | Sparkling Glow Drink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e1715;
+      --bg-card: #152420;
+      --rose-gold: #e0b098;
+      --rose-light: #f3d6c8;
+      --text-main: #f8f5f2;
+      --text-muted: #b8c2be;
+      --accent-green: #1f3b34;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: rgba(14, 23, 21, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(224, 176, 152, 0.15);
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--rose-gold);
+      letter-spacing: 3px;
+      text-decoration: none;
+    }
+
+    .nav-btn {
+      padding: 8px 18px;
+      background: var(--rose-gold);
+      color: #0e1715;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--rose-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 70px 6% 60px;
+      text-align: center;
+      background: radial-gradient(circle at top, #1f3a33 0%, #0e1715 70%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid rgba(224, 176, 152, 0.4);
+      border-radius: 50px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      color: var(--rose-gold);
+      letter-spacing: 4px;
+      line-height: 1.15;
+    }
+
+    .tagline {
+      font-style: italic;
+      color: var(--rose-light);
+      font-size: 1.1rem;
+      margin: 8px 0 18px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e0b098, #c98f75);
+      color: #0e1715;
+      padding: 13px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(224, 176, 152, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--rose-gold);
+      border: 1px solid var(--rose-gold);
+      padding: 13px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(224, 176, 152, 0.1);
+    }
+
+    /* Section General */
+    section {
+      padding: 60px 6%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--rose-gold);
+      letter-spacing: 1.5px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(224, 176, 152, 0.16);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose-gold);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      color: var(--rose-light);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Colour Vote Section */
+    .poll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .can-card {
+      background: var(--bg-card);
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .can-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(224, 176, 152, 0.4);
+    }
+
+    .can-card.selected {
+      border-color: var(--rose-gold);
+      box-shadow: 0 0 20px rgba(224, 176, 152, 0.18);
+    }
+
+    .can-preview {
+      width: 90px;
+      height: 170px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-top: 6px solid #d9b29f;
+      border-bottom: 4px solid #a88778;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.45);
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: #f3d6c8;
+    }
+
+    .can-emerald { background: linear-gradient(135deg, #13382c, #0a1f18); }
+    .can-black { background: linear-gradient(135deg, #232323, #0b0b0b); }
+    .can-blush { background: linear-gradient(135deg, #d8a7a0, #f0d3c8); color: #3a221d; }
+    .can-blue { background: linear-gradient(135deg, #112442, #091324); }
+
+    .vote-bar-wrap {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.08);
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .vote-bar {
+      height: 100%;
+      background: var(--rose-gold);
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .vote-text {
+      font-size: 0.8rem;
+      color: var(--rose-light);
+      margin-top: 6px;
+    }
+
+    /* Waitlist Form Section */
+    .waitlist-box {
+      background: linear-gradient(145deg, #182b26, #101c19);
+      border: 1px solid rgba(224, 176, 152, 0.28);
+      border-radius: 24px;
+      padding: 40px 26px;
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--rose-light);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(224, 176, 152, 0.25);
+      background: #0e1715;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--rose-gold);
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(56, 142, 60, 0.2);
+      border: 1px solid #66bb6a;
+      color: #c8e6c9;
+      font-size: 0.9rem;
+    }
+
+    /* Partner Footer */
+    footer {
+      text-align: center;
+      padding: 45px 6% 30px;
+      border-top: 1px solid rgba(224, 176, 152, 0.15);
+      margin-top: 40px;
+      background: #0a110f;
+    }
+
+    .partner-box {
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .partner-box h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--rose-gold);
+      margin-bottom: 8px;
+    }
+
+    .partner-box p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: #7c8a85;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">QUEENZ</a>
+    <a href="#waitlist" class="nav-btn">Join Waitlist</a>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <span class="badge">Coming Soon • India's First</span>
+    <h1>QUEENZ</h1>
+    <div class="tagline">(Own Your Crown)</div>
+    <p>
+      Wild Berry &amp; White Peach sparkling cold drink—specially crafted for young women who want fizz, glow, and confidence without the sugar crash.
+    </p>
+    <div class="cta-group">
+      <a href="#waitlist" class="btn-primary">Get Early Access</a>
+      <a href="#vote" class="btn-outline">Vote Your Colour</a>
+    </div>
+  </div>
+
+  <!-- Product Highlights -->
+  <section id="features">
+    <div class="section-title">
+      <h2>Why You'll Love It</h2>
+      <p>Clean-label refreshment made for colleges, cafes, gyms &amp; everyday glow.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🍓</div>
+        <h3>Wild Berry &amp; Peach</h3>
+        <p>Natural fruit-infused crisp fizz with zero artificial flavours.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>Vitamin C &amp; Biotin</h3>
+        <p>Daily safe dose formulated to support fresh skin and hair glow.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Zero Added Sugar</h3>
+        <p>Sweetened naturally with Stevia. Only ~15 calories per 250 ml can.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👑</div>
+        <h3>No Caffeine</h3>
+        <p>Refreshing sparkle without acidity, jitters, or disturbed sleep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colour Vote Poll -->
+  <section id="vote">
+    <div class="section-title">
+      <h2>Choose Our First Launch Edition</h2>
+      <p>Tap your favorite can colour to cast your vote!</p>
+    </div>
+    <div class="poll-grid">
+      <div class="can-card" onclick="voteColour('emerald')" id="card-emerald">
+        <div class="can-preview can-emerald">QUEENZ<br><small>250ml</small></div>
+        <h3>Emerald Green</h3>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-emerald"></div></div>
+        <div class="vote-text" id="text-emerald">0% votes</div>
+      </div>
+
+      <div class="can-card" onclick="voteColour('black')" id="card-black">
+        <div class="can-preview can-black">QUEENZ<br><small>250ml</small></div>
+        <h3>Matte Black</h3>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-black"></div></div>
+        <div class="vote-text" id="text-black">0% votes</div>
+      </div>
+
+      <div class="can-card" onclick="voteColour('blush')" id="card-blush">
+        <div class="can-preview can-blush">QUEENZ<br><small>250ml</small></div>
+        <h3>Dusty Rose</h3>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-blush"></div></div>
+        <div class="vote-text" id="text-blush">0% votes</div>
+      </div>
+
+      <div class="can-card" onclick="voteColour('blue')" id="card-blue">
+        <div class="can-preview can-blue">QUEENZ<br><small>250ml</small></div>
+        <h3>Royal Blue</h3>
+        <div class="vote-bar-wrap"><div class="vote-bar" id="bar-blue"></div></div>
+        <div class="vote-text" id="text-blue">0% votes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist Section -->
+  <section id="waitlist">
+    <div class="waitlist-box">
+      <h2 style="font-family: 'Cinzel', serif; color: var(--rose-gold); margin-bottom: 6px;">Join the VIP Waitlist</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 22px;">
+        Be the first to try QUEENZ Berry Peach Bliss when we launch in your city.
+      </p>
+
+      <form id="waitlistForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="contact">WhatsApp Number or Email</label>
+          <input type="text" id="contact" placeholder="e.g. 9876543210 or name@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" placeholder="e.g. Bareilly, Delhi, Lucknow" required />
+        </div>
+        <div class="form-group">
+          <label for="edition">Preferred Edition</label>
+          <select id="edition">
+            <option value="Emerald Green">Emerald Green (Rose Gold)</option>
+            <option value="Matte Black">Matte Black (Rose Gold)</option>
+            <option value="Dusty Rose">Dusty Rose (Champagne)</option>
+            <option value="Royal Blue">Royal Blue (Rose Gold)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Reserve My Spot</button>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        🎉 Welcome to the Crown Club! You're on the QUEENZ waitlist.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Partner CTA -->
+  <footer>
+    <div class="partner-box">
+      <h3>Partner With QUEENZ</h3>
+      <p>
+        Are you a beverage manufacturer, distributor, or investor? Let's collaborate via Licensing, Royalty, or Joint Venture.
+      </p>
+      <a href="https://wa.me/916398846458?text=Hi%20Shiva%2C%20I%20saw%20the%20QUEENZ%20sparkling%20drink%20concept%20and%20would%20like%20to%20discuss%20a%20partnership." target="_blank" class="btn-outline">
+        Partner on WhatsApp
+      </a>
+    </div>
+    <div class="copyright">
+      © 2026 QUEENZ (Own Your Crown). Concept &amp; Brand by Shiva.
+    </div>
+  </footer>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // 1. Apne Firebase Console se config yahan paste karein
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // Firebase Initialize
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // 2. Real-Time Colour Poll
+    const votesRef = db.ref('queenz/votes');
+
+    votesRef.on('value', (snapshot) => {
+      const votes = snapshot.val() || { emerald: 0, black: 0, blush: 0, blue: 0 };
+      const total = Object.values(votes).reduce((a, b) => a + b, 0) || 1;
+
+      for (let key in votes) {
+        const pct = Math.round((votes[key] / total) * 100);
+        const bar = document.getElementById('bar-' + key);
+        const text = document.getElementById('text-' + key);
+        if (bar && text) {
+          bar.style.width = pct + '%';
+          text.textContent = pct + '% votes (' + votes[key] + ')';
+        }
+      }
+    });
+
+    function voteColour(colour) {
+      if (localStorage.getItem('queenz_user_voted')) {
+        alert('Aap pehle hi vote kar chuki hain! Thank you.');
+        return;
+      }
+
+      // Firebase transaction se safe vote increment
+      votesRef.child(colour).transaction((current) => (current || 0) + 1);
+
+      localStorage.setItem('queenz_user_voted', colour);
+      document.getElementById('card-' + colour).classList.add('selected');
+      document.getElementById('edition').value =
+        colour === 'emerald' ? 'Emerald Green' :
+        colour === 'black' ? 'Matte Black' :
+        colour === 'blush' ? 'Dusty Rose' : 'Royal Blue';
+    }
+
+    // 3. Real-Time Waitlist Form Submission
+    document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const submitBtn = this.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const edition = document.getElementById('edition').value;
+
+      db.ref('queenz/waitlist').push({
+        name: name,
+        contact: contact,
+        city: city,
+        edition: edition,
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+      }).then(() => {
+        document.getElementById('waitlistForm').reset();
+        document.getElementById('successMsg').style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Reserve My Spot';
+      }).catch((err) => {
+        alert('Kuch error aa gayi: ' + err.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Reserve My Spot';
+      });
+    });
+  </script>
+
+</body>
+</html>
